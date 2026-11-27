@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AURA Bikinis — El verano tiene otra aura.</title>
+  <meta name="description" content="Bikinis, enterizos y salidas de playa de líneas limpias y paleta cálida. El verano tiene otra aura.">
+  <meta name="theme-color" content="#F7F0E3">
+  <link rel="canonical" href="https://aurabikinis.yaguaretec.com/">
+
+  <!-- Favicon: sun-over-wave mark, kept simple enough to read at 16px -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23A44A28'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23C79A5B' stroke-width='1.2'/%3E%3Cg stroke='%23F7F0E3' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M32 14v6'/%3E%3Cpath d='M19 19l4 4'/%3E%3Cpath d='M45 19l-4 4'/%3E%3Cpath d='M13 32h6'/%3E%3Cpath d='M45 32h6'/%3E%3C/g%3E%3Cpath d='M21 35a11 11 0 0 1 22 0Z' fill='%23F7F0E3'/%3E%3Cpath d='M14 44c4.5-3.2 9-3.2 13.5 0s9 3.2 13.5 0 7.5-2.6 10.5-.8' fill='none' stroke='%23F7F0E3' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M19 52c3.8-2.6 7.6-2.6 11.4 0s7.6 2.6 11.4 0' fill='none' stroke='%23F7F0E3' stroke-width='2.2' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AURA Bikinis">
+  <meta property="og:url" content="https://aurabikinis.yaguaretec.com/">
+  <meta property="og:title" content="El verano tiene otra aura. — AURA Bikinis">
+  <meta property="og:description" content="Bikinis, enterizos y salidas de playa de líneas limpias y paleta cálida. El verano tiene otra aura.">
+  <meta property="og:image" content="https://aurabikinis.yaguaretec.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Bikini asimétrico de un hombro en crema y marrón chocolate, sobre fondo blanco.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="El verano tiene otra aura. — AURA Bikinis">
+  <meta name="twitter:description" content="Bikinis, enterizos y salidas de playa de líneas limpias y paleta cálida. El verano tiene otra aura.">
+  <meta name="twitter:image" content="https://aurabikinis.yaguaretec.com/og-image.jpg">
+  <meta name="twitter:image:alt" content="Bikini asimétrico de un hombro en crema y marrón chocolate, sobre fondo blanco.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* ============================================================
+       TOKENS
+       ============================================================ */
+    :root {
+      --cream: #F7F0E3;
+      --sand: #EAD3AE;
+      --terracotta: #A44A28;
+      --gold: #C79A5B;
+      --espresso: #2B1D16;
+
+      --ink-78: rgba(43, 29, 22, 0.78);
+      --ink-70: rgba(43, 29, 22, 0.70);
+      --gold-45: rgba(199, 154, 91, 0.45);
+      --cream-72: rgba(247, 240, 227, 0.72);
+      --cream-86: rgba(247, 240, 227, 0.86);
+
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+      --header-h: 76px;
+      --gutter: clamp(20px, 5vw, 72px);
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--espresso);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    /* A warm 3% film grain over the whole page */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      pointer-events: none;
+      opacity: 0.035;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      background: var(--terracotta);
+      color: var(--cream);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 1000;
+      transform: translateY(-180%);
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 13px 18px;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    [id] { scroll-margin-top: calc(var(--header-h) + 18px); }
+
+    /* ============================================================
+       SHARED EDITORIAL TYPE
+       ============================================================ */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-70);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      flex: none;
+    }
+
+    .label {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .rule {
+      width: 48px;
+      height: 1px;
+      margin: 32px auto 22px;
+      background: var(--gold);
+      border: 0;
+    }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid var(--gold-45);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: var(--header-h);
+      padding: 0 var(--gutter);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--espresso);
+      text-decoration: none;
+      line-height: 1;
+      padding: 8px 0;
+    }
+
+    .wordmark .wm-a {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+    }
+
+    .wordmark .wm-b {
+      font-family: var(--sans);
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 0.45em;
+      text-indent: 0.45em;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3.5vw, 48px);
+    }
+
+    .primary-nav a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 12px 2px;
+      color: var(--espresso);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    .primary-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 9px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 350ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .primary-nav a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      display: grid;
+      grid-template-columns: 44fr 56fr;
+      min-height: calc(100svh - var(--header-h));
+      background: var(--cream);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: clamp(34px, 4.6vw, 66px) clamp(24px, 4.3vw, 64px) clamp(22px, 3vw, 42px) var(--gutter);
+    }
+
+    .hero-main { margin: auto 0; max-width: 31rem; }
+
+    .hero h1 {
+      margin: 20px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.9rem);
+      font-weight: 300;
+      line-height: 0.94;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terracotta);
+    }
+
+    .line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .line > span { display: block; }
+
+    .hero-sub {
+      max-width: 34ch;
+      margin: 24px 0 0;
+      font-size: clamp(14px, 1.1vw, 16px);
+      line-height: 1.75;
+      color: var(--ink-78);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      max-width: 100%;
+      min-height: 44px;
+      margin-top: clamp(20px, 2.8vw, 34px);
+      padding: 11px 0;
+      border-bottom: 1px solid var(--gold);
+      color: var(--espresso);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      touch-action: manipulation;
+      transition: color 300ms ease, border-color 300ms ease;
+    }
+
+    .text-link svg {
+      flex: none;
+      transition: transform 300ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .text-link:hover {
+        color: var(--terracotta);
+        border-color: var(--terracotta);
+      }
+      .text-link:hover svg { transform: translateX(4px); }
+    }
+
+    .text-link:active { transform: scale(0.985); }
+
+    .hero-taxonomy {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin: clamp(36px, 5vw, 76px) 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--gold-45);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-70);
+    }
+
+    .hero-taxonomy .dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex: none;
+    }
+
+    .hero-media {
+      position: relative;
+      min-width: 0;
+      min-height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--sand);
+    }
+
+    .hero-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0%;
+      transform-origin: 50% 38%;
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--terracotta);
+      opacity: 0.05;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      height: 38%;
+      background: linear-gradient(to top, rgba(43, 29, 22, 0.42), rgba(43, 29, 22, 0));
+      pointer-events: none;
+    }
+
+    .hero-media figcaption {
+      position: absolute;
+      left: clamp(18px, 2.4vw, 34px);
+      bottom: clamp(18px, 2.4vw, 34px);
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .hero-media figcaption .cap-rule {
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      flex: none;
+    }
+
+    .cap-sep { opacity: 0.6; }
+
+    /* ============================================================
+       MANIFESTO
+       ============================================================ */
+    .manifesto {
+      padding: clamp(74px, 11vw, 150px) var(--gutter);
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .sun-mark {
+      display: block;
+      width: 62px;
+      height: auto;
+      margin: 0 auto 26px;
+    }
+
+    .manifesto h2 {
+      max-width: 19ch;
+      margin: 0 auto;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.6vw, 3.15rem);
+      font-weight: 300;
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+    }
+
+    .manifesto h2 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .manifesto .label { color: var(--ink-70); }
+
+    /* ============================================================
+       LOOKBOOK
+       ============================================================ */
+    .lookbook {
+      padding: clamp(64px, 8vw, 118px) var(--gutter) clamp(80px, 10vw, 150px);
+      background: var(--cream);
+    }
+
+    .lookbook-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(24px, 5vw, 72px);
+      align-items: end;
+      max-width: 1320px;
+      margin: 0 auto clamp(44px, 6vw, 88px);
+    }
+
+    .lookbook h2 {
+      max-width: 12ch;
+      margin: 18px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(2.3rem, 4.1vw, 4rem);
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -0.012em;
+    }
+
+    .lookbook-lead {
+      max-width: 40ch;
+      margin: 0 0 6px;
+      font-size: clamp(14px, 1.05vw, 16px);
+      line-height: 1.8;
+      color: var(--ink-78);
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(16px, 2.2vw, 32px);
+      align-items: start;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .lb-fig { margin: 0; min-width: 0; }
+
+    .media {
+      position: relative;
+      overflow: hidden;
+      background: var(--sand);
+    }
+
+    .media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--terracotta);
+      opacity: 0.05;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .lb-1 { grid-column: 1 / span 4; }
+    .lb-2 { grid-column: 5 / span 3; margin-top: clamp(48px, 8vw, 110px); }
+    .lb-3 { grid-column: 8 / span 5; margin-top: clamp(12px, 2.4vw, 34px); }
+    .lb-4 { grid-column: 1 / span 5; margin-top: clamp(28px, 4vw, 64px); }
+    .lb-5 { grid-column: 6 / span 7; margin-top: clamp(78px, 10vw, 140px); }
+
+    .lb-1 .media { aspect-ratio: 4 / 5; }
+    .lb-2 .media { aspect-ratio: 3 / 4; }
+    .lb-3 .media { aspect-ratio: 4 / 5; }
+    .lb-4 .media { aspect-ratio: 3 / 4; }
+    .lb-5 .media { aspect-ratio: 16 / 10; }
+
+    .lb-1 img { object-position: 50% 8%; }
+    .lb-2 img { object-position: 50% 6%; }
+    .lb-3 img { object-position: 50% 38%; }
+    .lb-4 img { object-position: 50% 30%; }
+    .lb-5 img { object-position: 50% 6%; }
+
+    .lb-cap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    .lb-index {
+      flex: none;
+      min-width: 21px;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--gold);
+      transition: color 400ms ease;
+    }
+
+    .lb-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .lb-title {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      transition: color 400ms ease;
+    }
+
+    .lb-sub {
+      font-family: var(--sans);
+      font-size: 9.5px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-70);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .js .reveal-media.is-visible:hover .media img { transform: scale(1.03); }
+      .js .reveal-media.is-visible:hover .lb-index { color: var(--terracotta); }
+      .js .reveal-media.is-visible:hover .lb-title { color: var(--terracotta); }
+    }
+
+    /* ============================================================
+       TERRACOTTA BAND
+       ============================================================ */
+    .summer-band {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(82px, 11vw, 152px) var(--gutter);
+      background: var(--terracotta);
+      color: var(--cream);
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      text-align: center;
+    }
+
+    .summer-band h2 {
+      position: relative;
+      z-index: 1;
+      max-width: 21ch;
+      margin: 0 auto;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.2vw, 3.75rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.005em;
+    }
+
+    .summer-band .label {
+      position: relative;
+      z-index: 1;
+      margin-top: clamp(34px, 4vw, 52px);
+      color: var(--cream-86);
+    }
+
+    .band-art {
+      position: absolute;
+      right: -110px;
+      bottom: -150px;
+      width: clamp(320px, 40vw, 560px);
+      height: auto;
+      color: var(--cream);
+      opacity: 0.09;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       LA MARCA
+       ============================================================ */
+    .brand {
+      padding: clamp(66px, 8vw, 120px) var(--gutter);
+      background: var(--sand);
+    }
+
+    .brand-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+      gap: clamp(36px, 6vw, 96px);
+      align-items: center;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .brand-copy { min-width: 0; }
+
+    .brand h2 {
+      margin: 20px 0 26px;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4.4vw, 4rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.012em;
+    }
+
+    .brand p {
+      max-width: 50ch;
+      margin: 0 0 18px;
+      font-size: clamp(14px, 1.05vw, 15.5px);
+      line-height: 1.85;
+      color: var(--ink-78);
+    }
+
+    .brand-signature {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 2.6vw, 30px);
+      margin-top: clamp(30px, 4vw, 46px);
+    }
+
+    .signature {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--espresso);
+    }
+
+    .seal {
+      position: relative;
+      flex: none;
+      width: 88px;
+      height: 88px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: var(--cream);
+    }
+
+    /* The PNG mark sits inside a wide transparent canvas; crop it to the disc. */
+    .seal img {
+      position: absolute;
+      top: -12.8px;
+      left: -61.5px;
+      width: 211px;
+      height: 115px;
+      max-width: none;
+    }
+
+    .brand-figure { margin: 0; min-width: 0; }
+
+    .brand-media { aspect-ratio: 3 / 4; }
+    .brand-media img { object-position: 50% 18%; }
+
+    .brand-figure figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-top: 13px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: var(--ink-70);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .site-footer {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(54px, 7vw, 86px) var(--gutter) calc(clamp(26px, 3vw, 38px) + env(safe-area-inset-bottom, 0px));
+      background: var(--espresso);
+      color: var(--cream);
+    }
+
+    .footer-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      padding-bottom: clamp(34px, 5vw, 54px);
+      border-bottom: 1px solid rgba(199, 154, 91, 0.45);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-brand .seal {
+      width: 64px;
+      height: 64px;
+    }
+
+    .footer-brand .seal img {
+      top: -9.3px;
+      left: -44.7px;
+      width: 153.5px;
+      height: 83.6px;
+    }
+
+    .footer-wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      line-height: 1;
+      color: var(--cream);
+    }
+
+    .footer-wordmark .wm-a {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+    }
+
+    .footer-wordmark .wm-b {
+      font-family: var(--sans);
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 0.45em;
+      text-indent: 0.45em;
+      color: var(--cream-72);
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px 30px;
+    }
+
+    .footer-nav a,
+    .to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 0;
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    .footer-nav a,
+    .to-top span {
+      position: relative;
+    }
+
+    .footer-nav a::after,
+    .to-top span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 350ms var(--ease-out);
+    }
+
+    .to-top svg { transition: transform 300ms var(--ease-out); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .footer-nav a:hover::after,
+      .to-top:hover span::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+      .to-top:hover svg { transform: translateY(-3px); }
+    }
+
+    .site-footer :focus-visible { outline-color: var(--cream); }
+
+    .footer-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 28px;
+      padding-top: clamp(22px, 3vw, 30px);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--cream-72);
+    }
+
+    .footer-bottom p { margin: 0; }
+
+    .footer-watermark {
+      position: absolute;
+      right: -0.04em;
+      bottom: -0.28em;
+      z-index: 1;
+      font-family: var(--serif);
+      font-size: clamp(160px, 26vw, 360px);
+      font-weight: 300;
+      line-height: 0.75;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      opacity: 0.065;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ============================================================
+       MOTION — entrance, scroll reveals, reduced motion
+       ============================================================ */
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes line-rise {
+      from { transform: translateY(112%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes hero-scale {
+      from { transform: scale(1.06); }
+      to { transform: scale(1); }
+    }
+
+    .js .site-header {
+      opacity: 0;
+      animation: fade-in 700ms ease-out 60ms forwards;
+    }
+
+    .js .hero .eyebrow,
+    .js .hero-sub,
+    .js .hero-cta,
+    .js .hero-taxonomy,
+    .js .hero-media figcaption {
+      opacity: 0;
+      animation: fade-up 900ms var(--ease-out) forwards;
+    }
+
+    .js .hero .eyebrow { animation-delay: 140ms; }
+    .js .hero-sub { animation-delay: 620ms; }
+    .js .hero-cta { animation-delay: 710ms; }
+    .js .hero-taxonomy { animation-delay: 820ms; }
+    .js .hero-media figcaption { animation-delay: 960ms; }
+
+    .js .hero .line > span {
+      transform: translateY(112%);
+      animation: line-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .js .hero .line:nth-child(1) > span { animation-delay: 220ms; }
+    .js .hero .line:nth-child(2) > span { animation-delay: 320ms; }
+    .js .hero .line:nth-child(3) > span { animation-delay: 420ms; }
+
+    .js .hero-media img {
+      animation: hero-scale 2400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 900ms var(--ease-out),
+        transform 900ms var(--ease-out);
+      transition-delay: calc(var(--i, 0) * 80ms);
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js .reveal-media .media {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 1100ms var(--ease-in-out);
+    }
+
+    .js .reveal-media img {
+      transform: scale(1.05);
+      transition: transform 1500ms var(--ease-out);
+    }
+
+    .js .reveal-media figcaption {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 600ms var(--ease-out) 300ms,
+        transform 600ms var(--ease-out) 300ms;
+    }
+
+    .js .reveal-media.is-visible .media { clip-path: inset(0 0 0 0); }
+
+    .js .reveal-media.is-visible img {
+      transform: scale(1);
+      transition-duration: 700ms;
+    }
+
+    .js .reveal-media.is-visible figcaption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .js .site-header,
+      .js .hero .eyebrow,
+      .js .hero-sub,
+      .js .hero-cta,
+      .js .hero-taxonomy,
+      .js .hero-media figcaption {
+        opacity: 1;
+        transform: none;
+      }
+
+      .js .hero .line > span { transform: none; }
+      .js .hero-media img { transform: none; }
+      .js .reveal { opacity: 1; transform: none; }
+      .js .reveal-media .media { clip-path: none; }
+      .js .reveal-media img { transform: none; }
+      .js .reveal-media figcaption { opacity: 1; transform: none; }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .lookbook-head {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      :root { --header-h: 64px; }
+
+      .header-inner { gap: 16px; }
+
+      .wordmark .wm-a { font-size: 21px; }
+      .wordmark .wm-b { font-size: 7px; }
+
+      .primary-nav { gap: 18px; }
+      .primary-nav a { font-size: 10px; letter-spacing: 0.16em; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+
+      .hero-media {
+        order: -1;
+        height: clamp(280px, 46svh, 520px);
+        min-height: 0;
+      }
+
+      .hero-copy {
+        padding: clamp(30px, 6vw, 44px) var(--gutter) clamp(28px, 6vw, 44px);
+      }
+
+      .hero-main { margin: 0; }
+
+      .hero-taxonomy { margin-top: clamp(32px, 6vw, 48px); }
+
+      .lookbook-head {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+
+      .lookbook h2 { max-width: 14ch; }
+
+      .lookbook-lead { max-width: 46ch; margin: 0; }
+
+      .lookbook-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+      .lb-1 { grid-column: 1 / span 3; margin-top: 0; }
+      .lb-2 { grid-column: 4 / span 3; margin-top: clamp(42px, 8vw, 72px); }
+      .lb-3 { grid-column: 2 / span 4; margin-top: clamp(28px, 5vw, 48px); }
+      .lb-4 { grid-column: 1 / span 3; margin-top: clamp(24px, 4vw, 40px); }
+      .lb-5 { grid-column: 4 / span 3; margin-top: clamp(54px, 9vw, 82px); }
+
+      .lb-5 .media { aspect-ratio: 4 / 5; }
+      .lb-5 img { object-position: 50% 6%; }
+
+      .brand-inner {
+        grid-template-columns: 1fr;
+        gap: clamp(26px, 5vw, 42px);
+      }
+
+      .brand-figure { order: -1; }
+      .brand-media { aspect-ratio: 4 / 5; }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .footer-right { align-items: flex-start; }
+      .footer-nav { justify-content: flex-start; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-media figcaption { font-size: 9.5px; letter-spacing: 0.16em; }
+
+      .lookbook-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .lb-1 { grid-column: 1 / span 2; margin-top: 0; }
+      .lb-2 { grid-column: 1 / span 1; margin-top: 34px; }
+      .lb-3 { grid-column: 2 / span 1; margin-top: 0; }
+      .lb-4 { grid-column: 1 / span 2; margin-top: 30px; }
+      .lb-5 { grid-column: 1 / span 2; margin-top: 34px; }
+
+      .lb-1 .media { aspect-ratio: 4 / 5; }
+      .lb-2 .media { aspect-ratio: 3 / 4; }
+      .lb-3 .media { aspect-ratio: 4 / 5; }
+      .lb-4 .media { aspect-ratio: 4 / 5; }
+      .lb-5 .media { aspect-ratio: 4 / 5; }
+
+      .lb-2 img { object-position: 50% 4%; }
+      .lb-3 img { object-position: 50% 38%; }
+      .lb-4 img { object-position: 50% 28%; }
+      .lb-5 img { object-position: 50% 2%; }
+
+      .lb-cap { gap: 7px; margin-top: 11px; }
+      .lb-index { min-width: 19px; font-size: 15px; }
+      .lb-title { font-size: 9.5px; letter-spacing: 0.16em; }
+      .lb-sub { font-size: 9px; letter-spacing: 0.14em; }
+
+      .brand-signature { flex-wrap: wrap; }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .footer-watermark { font-size: 44vw; }
+    }
+
+    @media (max-width: 380px) {
+      .lookbook-grid { grid-template-columns: 1fr; }
+
+      .lb-1,
+      .lb-2,
+      .lb-3,
+      .lb-4,
+      .lb-5 { grid-column: 1 / -1; }
+
+      .lb-1 { margin-top: 0; }
+      .lb-2 { margin-top: 34px; }
+      .lb-3 { margin-top: 0; }
+      .lb-4 { margin-top: 30px; }
+      .lb-5 { margin-top: 30px; }
+
+      .lb-2 .media,
+      .lb-3 .media { aspect-ratio: 4 / 5; }
+    }
+
+    @media (max-width: 340px) {
+      .primary-nav { gap: 12px; }
+      .primary-nav a { font-size: 9.5px; letter-spacing: 0.12em; }
+      .hero h1 { font-size: 2.75rem; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#top" aria-label="AURA BIKINIS, volver arriba">
+        <span class="wm-a">AURA</span>
+        <span class="wm-b">BIKINIS</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Principal">
+        <a href="#lookbook">Lookbook</a>
+        <a href="#marca">La marca</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-main">
+          <p class="eyebrow">AURA BIKINIS · VERANO</p>
+
+          <h1 id="hero-title">
+            <span class="line"><span>El verano</span></span>
+            <span class="line"><span>tiene otra</span></span>
+            <span class="line"><span><em>aura.</em></span></span>
+          </h1>
+
+          <p class="hero-sub">Trajes de baño de líneas limpias, piel salada y luz dorada. Una colección para los días que no quieres que terminen.</p>
+
+          <a class="text-link hero-cta" href="#lookbook">
+            Explorar el lookbook
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none" aria-hidden="true" focusable="false">
+              <path d="M0 6h22M17 1l5 5-5 5" stroke="currentColor" stroke-width="0.9"/>
+            </svg>
+          </a>
+        </div>
+
+        <p class="hero-taxonomy">
+          <span>Bikinis</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Enterizos</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Salidas de playa</span>
+        </p>
+      </div>
+
+      <figure class="hero-media">
+        <img
+          src="WhatsApp Image 2026-11-27 at 5.38.35 PM (1).jpeg"
+          width="1080"
+          height="1410"
+          alt="Mujer con salida de playa blanca de encaje sobre bikini negro, en la cubierta de una lancha frente a la costa."
+          fetchpriority="high"
+          decoding="async">
+        <figcaption>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span>Salida de playa</span>
+          <span class="cap-sep" aria-hidden="true">/</span>
+          <span>Encaje</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================
+         MANIFESTO
+         ============================================================ -->
+    <section class="manifesto" aria-labelledby="manifesto-title">
+      <div class="reveal" style="--i:0">
+        <svg class="sun-mark" viewBox="0 0 64 40" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="#C79A5B" stroke-width="1.1" stroke-linecap="round">
+            <path d="M32 4v7"/>
+            <path d="M17 9l4 6"/>
+            <path d="M47 9l-4 6"/>
+            <path d="M7 22h8"/>
+            <path d="M49 22h8"/>
+          </g>
+          <path d="M18 28a14 14 0 0 1 28 0" stroke="#C79A5B" stroke-width="1.1" fill="none"/>
+          <path d="M6 33c6-4 12-4 18 0s12 4 18 0 10-3 16-1" stroke="#C79A5B" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="reveal" style="--i:1">
+        <h2 id="manifesto-title">Trajes de baño para los días que se viven con la <em>piel</em>.</h2>
+      </div>
+
+      <div class="reveal" style="--i:2">
+        <hr class="rule">
+        <p class="label">AURA BIKINIS</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LOOKBOOK
+         ============================================================ -->
+    <section class="lookbook" id="lookbook" aria-labelledby="lookbook-title">
+      <div class="lookbook-head">
+        <div class="reveal" style="--i:0">
+          <p class="eyebrow">01 — LOOKBOOK</p>
+          <h2 id="lookbook-title">Bajo el sol, a tu manera.</h2>
+        </div>
+        <p class="lookbook-lead reveal" style="--i:1">Siluetas limpias, aros que atrapan la luz y colores que se quedan en la memoria.</p>
+      </div>
+
+      <div class="lookbook-grid">
+        <figure class="lb-fig lb-1 reveal-media">
+          <div class="media">
+            <img
+              src="WhatsApp Image 2026-11-27 at 5.38.36 PM.jpeg"
+              width="863"
+              height="1526"
+              alt="Bikini color durazno con aro plateado al centro del top, de pie en arena blanca."
+              loading="lazy"
+              decoding="async">
+          </div>
+          <figcaption class="lb-cap">
+            <span class="lb-index" aria-hidden="true">01</span>
+            <span class="lb-text">
+              <span class="lb-title">Bikini durazno</span>
+              <span class="lb-sub">Aro plateado</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="lb-fig lb-2 reveal-media">
+          <div class="media">
+            <img
+              src="WhatsApp Image 2026-11-27 at 5.38.36 PM (1).jpeg"
+              width="884"
+              height="1525"
+              alt="Bikini negro de triángulo con aro plateado y tiras ajustables, sobre fondo blanco."
+              loading="lazy"
+              decoding="async">
+          </div>
+          <figcaption class="lb-cap">
+            <span class="lb-index" aria-hidden="true">02</span>
+            <span class="lb-text">
+              <span class="lb-title">Bikini negro</span>
+              <span class="lb-sub">Aro plateado</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="lb-fig lb-3 reveal-media">
+          <div class="media">
+            <img
+              src="WhatsApp Image 2026-11-27 at 5.38.37 PM (1).jpeg"
+              width="1080"
+              height="1419"
+              alt="Bikini negro con vivos blancos de contraste, top de triángulo y bottom de tiro alto, sobre mármol claro."
+              loading="lazy"
+              decoding="async">
+          </div>
+          <figcaption class="lb-cap">
+            <span class="lb-index" aria-hidden="true">03</span>
+            <span class="lb-text">
+              <span class="lb-title">Bikini negro</span>
+              <span class="lb-sub">Vivos blancos</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="lb-fig lb-4 reveal-media">
+          <div class="media">
+            <img
+              src="WhatsApp Image 2026-11-27 at 5.38.35 PM (2).jpeg"
+              width="1080"
+              height="1414"
+              alt="Enterizo azul y blanco de rayas con escote halter y detalle de estrella dorada, sosteniendo una cámara vintage."
+              loading="lazy"
+              decoding="async">
+          </div>
+          <figcaption class="lb-cap">
+            <span class="lb-index" aria-hidden="true">04</span>
+            <span class="lb-text">
+              <span class="lb-title">Enterizo rayas</span>
+              <span class="lb-sub">Detalle estrella</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="lb-fig lb-5 reveal-media">
+          <div class="media">
+            <img
+              src="WhatsApp Image 2026-11-27 at 5.38.35 PM (1).jpeg"
+              width="1080"
+              height="1410"
+              alt="Mujer con salida de playa blanca de encaje sobre bikini negro, en la cubierta de una lancha frente a la costa."
+              loading="lazy"
+              decoding="async">
+          </div>
+          <figcaption class="lb-cap">
+            <span class="lb-index" aria-hidden="true">05</span>
+            <span class="lb-text">
+              <span class="lb-title">Salida de playa</span>
+              <span class="lb-sub">Encaje</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TERRACOTTA BAND
+         ============================================================ -->
+    <section class="summer-band" aria-label="AURA BIKINIS · Verano">
+      <svg class="band-art" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false">
+        <circle cx="200" cy="200" r="112" stroke="currentColor" stroke-width="1"/>
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M200 46v28"/>
+          <path d="M152 60l14 24"/>
+          <path d="M248 60l-14 24"/>
+          <path d="M111 101l24 14"/>
+          <path d="M289 101l-24 14"/>
+          <path d="M92 152h28"/>
+          <path d="M280 152h28"/>
+        </g>
+        <path d="M104 232c22-14 44-14 66 0s44 14 66 0 33-12 55-4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+        <path d="M122 260c18-11 36-11 54 0s36 11 54 0 27-10 45-3" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+        <path d="M150 288c14-8 28-8 42 0s28 8 42 0" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+
+      <h2 class="reveal" style="--i:0">Para los días largos, la piel salada y la luz que no se olvida.</h2>
+      <p class="label reveal" style="--i:1">AURA BIKINIS · VERANO</p>
+    </section>
+
+    <!-- ============================================================
+         LA MARCA
+         ============================================================ -->
+    <section class="brand" id="marca" aria-labelledby="brand-title">
+      <div class="brand-inner">
+        <div class="brand-copy">
+          <p class="eyebrow reveal" style="--i:0">02 — LA MARCA</p>
+          <h2 id="brand-title" class="reveal" style="--i:1">Una segunda piel.</h2>
+          <p class="reveal" style="--i:2">AURA nace de una idea sencilla: que un traje de baño se sienta como una segunda piel. Siluetas que acompañan el cuerpo, colores que se llevan la luz y detalles que no necesitan gritar.</p>
+          <p class="reveal" style="--i:3">Cada pieza está pensada para el movimiento: tiras ajustables, aros que atrapan el sol y cortes que se sienten como propios. Para la playa, la piscina y esos días en los que el único plan es no tener plan.</p>
+
+          <div class="brand-signature reveal" style="--i:4">
+            <p class="signature">AURA BIKINIS</p>
+            <span class="seal">
+              <img src="main_logo_no_background.png" width="1407" height="768" alt="AURA BIKINIS" loading="lazy" decoding="async">
+            </span>
+          </div>
+        </div>
+
+        <figure class="brand-figure reveal-media">
+          <div class="media brand-media">
+            <img
+              src="WhatsApp Image 2026-11-27 at 5.38.36 PM (2).jpeg"
+              width="845"
+              height="1493"
+              alt="Bikini asimétrico de un hombro en crema y marrón chocolate, sobre fondo blanco."
+              loading="lazy"
+              decoding="async">
+          </div>
+          <figcaption>
+            <span>Bikini crema &amp; chocolate</span>
+            <span class="cap-sep" aria-hidden="true">/</span>
+            <span>Asimétrico</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="seal">
+          <img src="main_logo_no_background.png" width="1407" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        </span>
+        <span class="footer-wordmark" aria-hidden="true">
+          <span class="wm-a">AURA</span>
+          <span class="wm-b">BIKINIS</span>
+        </span>
+      </div>
+
+      <div class="footer-right">
+        <nav class="footer-nav" aria-label="Pie de página">
+          <a href="#lookbook">Lookbook</a>
+          <a href="#marca">La marca</a>
+        </nav>
+        <a class="to-top" href="#top">
+          <span>Volver arriba</span>
+          <svg width="12" height="22" viewBox="0 0 12 22" fill="none" aria-hidden="true" focusable="false">
+            <path d="M6 22V2M1 7l5-5 5 5" stroke="currentColor" stroke-width="0.9"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 AURA BIKINIS. Todos los derechos reservados.</p>
+      <p>Diseñado para el sol.</p>
+    </div>
+
+    <span class="footer-watermark" aria-hidden="true">AURA</span>
+  </footer>
+
+  <script>
+    (function () {
+      function revealAll(nodes) {
+        Array.prototype.forEach.call(nodes, function (node) {
+          node.classList.add('is-visible');
+        });
+      }
+
+      function init() {
+        var nodes = document.querySelectorAll('.reveal, .reveal-media');
+        if (!nodes.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+          revealAll(nodes);
+          return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: '0px 0px -8% 0px'
+        });
+
+        Array.prototype.forEach.call(nodes, function (node) {
+          observer.observe(node);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
